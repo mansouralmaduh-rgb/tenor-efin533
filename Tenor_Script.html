@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0710">
+<title>نص العرض · تينور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;800&family=Kanit:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0710;--card:#150E1F;--card2:#1C1329;--line:#2A1F38;--txt:#EDE6F5;--mute:#A79BB8;--soft:#D8CFE3;
+  --g1:#B600A8;--g2:#7621B0;--g3:#BE4C00;--ok:#3DDC97;--warn:#FFB547;--bad:#FF5C7A;
+  --grad:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3));
+  --fs:19px;
+  --c-a:#E040C8;--c-k:#A66BFF;--c-m:#FF8A3D;--c-s:#3DDC97;
+}
+:root[data-theme="light"]{
+  --bg:#FBF8FD;--card:#FFFFFF;--card2:#F4EEF9;--line:#E6DCEF;--txt:#1E1428;--mute:#6E6280;--soft:#3A2D49;
+  --c-a:#B600A8;--c-k:#7621B0;--c-m:#BE4C00;--c-s:#138A5A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt)}
+body{font-family:Alexandria,"Segoe UI",Tahoma,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+.app{height:100dvh;display:flex;flex-direction:column;max-width:760px;margin:0 auto}
+
+/* header */
+header{padding:calc(env(safe-area-inset-top) + 10px) 16px 8px;display:flex;align-items:center;gap:10px}
+.wm{font:900 22px Kanit,Alexandria,sans-serif;letter-spacing:1px;direction:ltr;display:inline-flex;align-items:center;color:var(--txt)}
+.wm .o{display:inline-block;width:24px;height:15px;border:3px solid currentColor;border-radius:99px;margin:0 2px;position:relative}
+.wm .o i{position:absolute;top:50%;right:3px;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--grad);transition:right .25s}
+:root[data-theme="light"] .wm .o i{right:calc(100% - 9px)}
+.hsp{flex:1}
+.who-btn{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--soft)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.clock{font:600 15px Kanit,Alexandria,sans-serif;direction:ltr;padding:6px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);min-width:64px;text-align:center}
+.clock.warn{color:var(--warn)}.clock.over{color:var(--bad)}
+
+/* progress strip: one segment per slide, width = time */
+.strip{display:flex;gap:2px;padding:0 16px 8px;direction:rtl}
+.strip span{height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden;cursor:pointer}
+.strip span.mine{outline:1px solid var(--soft);outline-offset:1px}
+.strip span.cur{background:var(--soft)}
+.strip span.done{background:var(--g2)}
+
+/* turn banner */
+.turn{margin:0 16px 8px;padding:8px 12px;border-radius:12px;font-size:13.5px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.turn.now{border-color:transparent;background:var(--grad);color:#fff;font-weight:600}
+.turn b{color:var(--txt)}.turn.now b{color:#fff}
+
+/* content */
+main{flex:1;overflow-y:auto;padding:4px 16px 24px;scroll-behavior:auto;overscroll-behavior:contain}
+.sh{display:flex;align-items:center;gap:10px;margin:6px 0 4px}
+.num{font:600 13px Kanit,Alexandria,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.spk{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--card2)}
+.tgt{margin-inline-start:auto;font-size:12.5px;color:var(--mute)}
+h1{font-size:25px;line-height:1.35;margin:6px 0 14px;font-weight:800}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p{font-size:var(--fs);line-height:1.95;margin:0 0 16px;color:var(--txt)}
+.other .p{color:var(--mute)}
+.pause{display:inline-block;font-size:calc(var(--fs) - 3px);padding:4px 14px;border-radius:99px;border:1px dashed var(--warn);color:var(--warn);margin:0 0 16px}
+.slogan{font-size:calc(var(--fs) + 10px);font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 16px}
+.hand{border-radius:16px;padding:14px 16px;margin:6px 0 18px;background:var(--card);border:1px solid var(--line);position:relative}
+.hand::before{content:"";position:absolute;inset-inline-start:0;top:12px;bottom:12px;width:4px;border-radius:4px;background:var(--hc,var(--g1))}
+.hand small{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.hand .p{margin:0;font-weight:600;color:var(--txt)}
+.next{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px;padding:10px 0 0;border-top:1px dashed var(--line)}
+.part{border-inline-start:3px solid var(--pc);padding-inline-start:12px;margin:0 0 14px}
+.part .pt{font-size:13px;color:var(--pc);font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:6px}
+.part.me{background:var(--card);border-radius:12px;padding:10px 12px;border-inline-start-width:4px}
+.part .p{margin:0}
+.cue{font-size:calc(var(--fs) - 2px);line-height:1.8;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--soft)}
+
+/* pace bar for current slide */
+.pace{height:4px;margin:0 16px;border-radius:4px;background:var(--line);overflow:hidden}
+.pace i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s linear}
+
+/* bottom bar */
+.bar{display:flex;align-items:center;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid var(--line);background:var(--bg)}
+.ib{width:48px;height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib.on{background:var(--grad);border-color:transparent;color:#fff}
+.go{flex:1;height:48px;border-radius:14px;background:var(--grad);color:#fff;font-weight:600;font-size:15px}
+.go.run{background:var(--card);border:1px solid var(--line);color:var(--txt)}
+.ib.big{width:56px}
+
+/* sheets */
+.veil{position:fixed;inset:0;background:rgba(5,2,9,.6);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:760px;margin:0 auto;max-height:86dvh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;border:1px solid var(--line);padding:8px 16px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(105%);transition:transform .25s ease;z-index:21}
+.sheet.on{transform:none}
+.grab{width:42px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 10px}
+.sheet h3{margin:4px 0 12px;font-size:18px}
+.tabs{display:flex;gap:6px;margin:0 0 12px;background:var(--card2);padding:4px;border-radius:12px}
+.tabs button{flex:1;padding:8px;border-radius:9px;font-size:13.5px;color:var(--mute)}
+.tabs button.on{background:var(--bg);color:var(--txt);font-weight:600}
+.row{display:flex;align-items:center;gap:10px;padding:12px 8px;border-bottom:1px solid var(--line);border-radius:10px}
+.row.cur{background:var(--card2)}
+.row .t{flex:1;font-size:14.5px}
+.row .m{font-size:12.5px;color:var(--mute);direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-size:15px}
+.chip.on{border-color:var(--soft)}
+.chip small{color:var(--mute);font-size:12px}
+.qa{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.qa summary{list-style:none;padding:14px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:600;font-size:15px;line-height:1.6}
+.qa summary::-webkit-details-marker{display:none}
+.qa .ans{padding:0 14px 14px;font-size:var(--fs);line-height:1.9;color:var(--soft)}
+.qa .code{font:600 12px Kanit,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-top:3px;direction:ltr}
+.search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit;margin:0 0 12px}
+.set{display:flex;align-items:center;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.seg{display:flex;gap:6px}
+.seg button{min-width:44px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card2)}
+.seg button.on{background:var(--grad);color:#fff;border-color:transparent}
+.sum td,.sum th{padding:8px 6px;border-bottom:1px solid var(--line);font-size:13.5px;text-align:start}
+.sum{width:100%;border-collapse:collapse}
+.sum .n{direction:ltr;text-align:end}
+.sum .over{color:var(--bad)}.sum .ok{color:var(--ok)}
+.muted{color:var(--mute);font-size:13px;line-height:1.7}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%) translateY(-20px);background:var(--card2);border:1px solid var(--line);padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.25s;z-index:30;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (min-width:700px){h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <button class="wm" id="theme" aria-label="تبديل الإضاءة" title="الإضاءة">TEN<span class="o"><i></i></span>R</button>
+    <span class="hsp"></span>
+    <button class="who-btn" id="whoBtn"><span class="dot" id="whoDot"></span><span id="whoName">مين أنت؟</span></button>
+    <span class="clock" id="clock">12:00</span>
+  </header>
+  <div class="strip" id="strip"></div>
+  <div class="turn" id="turn"></div>
+  <div class="pace"><i id="pace"></i></div>
+  <main id="main"></main>
+  <div class="bar">
+    <button class="ib big" id="prev" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button class="ib" id="menu" aria-label="الفهرس والأسئلة"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+    <button class="go" id="go">ابدأ البروفة</button>
+    <button class="ib" id="scroll" aria-label="تمرير تلقائي"><svg viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></svg></button>
+    <button class="ib big" id="next" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  </div>
+</div>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var P={a:{n:'عبدالله',c:'--c-a'},k:{n:'خالد',c:'--c-k'},m:{n:'محمد',c:'--c-m'},s:{n:'منصور',c:'--c-s'},x:{n:'الفريق كامل',c:'--soft'}};
+// slides in presentation order; t = target seconds
+var S=[
+{n:0,w:'s',t:0,title:'قبل البداية',cue:'قبل البداية، شغّل إضاءة الغلاف بزر L وانتقل للشريحة الأولى عشان يبدأ عبدالله.'},
+{n:1,w:'a',t:45,title:'قصة المورّد',p:[
+'السلام عليكم، مسّاكم الله بالخير دكتور عمر، وحيّاكم الله جميعًا. تخيّلوا إنكم كل شهر تبيعون بـ٤٢٠ ألف ريال، ومع كذا، إذا جا وقت الرواتب تضطرون تدفعون من جيبكم. وش اللي صاير؟',
+'هذا وضع واحد من المورّدين اللي قابلناهم في الرياض. يورّد لحوم ومواد غذائية لأسواق العثيم، ويسلّم البضاعة اليوم، بس فلوسه تجيه بعد ستين يوم. وخلال هالشهرين، عنده إيجار ورواتب وطلبيات جديدة لازم يجهّزها.',
+'طيب، دام البضاعة وصلت والفاتورة موجودة، وش اللي يوقّف المموّل؟']},
+{n:2,w:'a',t:60,title:'المشكلة والحل',p:[
+'المموّل يقول له، أنا أشوف إنك أصدرت فاتورة، بس وش يثبت لي إن المشتري وافق على المبلغ وبيسدّده لي؟',
+'وهنا المورّد يتردّد. اثنين من الأربعة اللي قابلناهم قالوا إنهم ما يبون يطلبون من عميل كبير يوقّع لهم أوراق تمويل. يخافون يأثّر هالطلب على علاقتهم معه.',
+'فقلنا، ليه ما نتفق مع المشتري من البداية؟ وهذي فكرة تينور. المشتري يوقّع اتفاقية مرّة وحدة، يوافق فيها مبدئيًا إن المورّد يقدر يحوّل حقّه في التحصيل للمموّل. بعدها، كل اللي يسويه المشتري إنه يراجع الفاتورة ويعتمدها من المنصة.',
+'كذا المورّد يقدر يطلب التمويل من غير ما يفتح موضوع التمويل مع عميله كل مرّة.'],
+h:'خلّونا نرجع لفاتورة المورّد ونشوف وش يصير لها خطوة بخطوة. تفضّل يا خالد.'},
+{n:3,w:'k',t:60,title:'كيف تمشي الفاتورة؟',p:[
+'يعطيك العافية يا عبدالله. خلّونا نفترض إن العثيم وقّع معنا. وش يسوي المورّد الحين؟',
+'أول شي، يرفع فاتورته الإلكترونية على تينور، ونشيّك إذا سبق رفعها على شبكتنا. بعدها تطلع للمشتري في البوابة. إذا فيه فرق في الكمية أو السعر يقدر يعترض، وإذا كل شي سليم يعتمدها خلال خمسة أيام عمل حسب الاتفاق.',
+'بعد الاعتماد، المموّلين المشاركين يقدّمون عروضهم. المورّد يشوف تكلفة كل عرض ويختار اللي يناسبه. المموّل اللي اختاره يقدّم له ٨٠٪ من قيمة الفاتورة قبل خصم الرسوم.',
+'وآخر خطوة، المشتري يسدّد للمموّل مباشرة بعد ثلاثين يوم من تاريخ الاستحقاق الأصلي. تينور ما تقرض ولا تمرّ الفلوس بحسابها. وحتى الربط التقني مع المشتري نقدر نأجّله، البوابة تكفي للبداية.'],
+h:'طيب، كم مورّد ممكن يستفيد من هالخدمة؟ محمد بيعطينا الصورة.'},
+{n:4,w:'m',t:75,title:'حجم السوق ونقطة البداية',p:[
+'تسلم يا خالد. خلّوني أبدأ من الرقم اللي يهمّنا فعليًا في أول ثلاث سنوات، وهو ثمانية. ثمان شركات كبيرة تشتري من مورّدين، ليه ثمان؟',
+'لو كل شركة تتعامل مع ١٢٠ مورّد، و٣٥٪ منهم استخدموا تينور بشكل فعلي، يصير عندنا ٤٢ مورّد لكل شركة. ومع ثمان شركات نوصل إلى ٣٣٦ مورّد نشط.',
+'طيب، من وين بنجيبهم؟ بنبدأ بقطاع التجزئة، لأننا قدرنا نوصل فيه للمشتري والمورّد ونسمع من الطرفين. وبنركّز على فواتير القطاع الخاص اللي مدّة سدادها ستين يوم أو أكثر، واستبعدنا المقاولات من حسابنا.',
+'حسب تقديرنا، قيمة الفواتير في الشريحة المستهدفة تقارب ٨٨ مليار ريال بالسنة. ولأن بعض النسب مبنيّة على افتراضات، رجعنا بعد لقوائم أربع شركات تجزئة وقارنّاها بحجم مشترياتها.',
+'ولو رجعنا للـ٣٣٦ مورّد، سقف التمويل المحتمل يقارب مليار ريال بالسنة. وبتشوفون بعد شوي إن توقعاتنا المالية أقل من هالسقف.']},
+{n:5,w:'m',t:45,title:'وش دخل تينور؟',p:[
+'خلّونا ناخذ فاتورة بمية ألف ريال، تستحق بعد تسعين يوم. المموّل يقدّم ثمانين ألف، وبعد خصم الرسوم ينزل للمورّد في نفس اليوم ٧٨ ألف. ومع الدفعة الأخيرة يكون إجمالي اللي وصله ٩٥ ألف و٦٣٣ ريال.',
+'طيب، وين دخلنا؟ المورّد يدفع لنا ٨٠٠ ريال، والمموّل يعطينا ٨٠٠ من رسومه الإدارية مقابل إننا وفّرنا عليه جزء من شغل التحقّق. يعني دخلنا ١٦٠٠ ريال، أو ١٫٦٪ من قيمة الفاتورة، إذا تمّ التمويل. والمشتري ياخذ مهلة إضافية بدون رسوم.'],
+h:'هذا السعر اللي نقترحه. عبدالله، يوم عرضنا الفكرة عليهم، وش قالوا لنا؟'},
+{n:6,w:'a',t:75,title:'وش سمعنا في المقابلات؟',p:[
+'أول شي، إحنا للحين ما عندنا إيرادات. عشان كذا رحنا لكل طرف وسألناه عن وضعه اليوم، وش اللي ممكن يخليه يجرّب معنا.',
+'قابلنا أربعة مورّدين من قطاعات مختلفة، وكلهم يغطّون فترة الانتظار من سيولتهم. وقابلنا أربع جهات تمويل، وكلهم أبدوا استعدادهم للتجربة. وقالوا لنا إذا المشتري اعتمد الفاتورة وقَبِل تحويل الحق، ممكن يموّلون بدون دراسة ائتمانية جديدة للمورّد.',
+'باقي الطرف اللي تعتمد عليه الفكرة كلها، المشتري. فريق الحسابات في العثيم شاف إن الفكرة قابلة للتطبيق. ونايس ون وافقوا مبدئيًا، بشرط نلبّي متطلبات الأمن السيبراني وتكون التجربة بدون رسوم عليهم.',
+'هل نقدر نقول إن عندنا شراكات؟ للحين لا. عشان نعتمد النتيجة، نبي خطاب تجربة موقّع من مشتري واحد، وموافقتين مكتوبتين من مشترين إضافيين. هذا أول اختبار لنا قبل ما نبني المنتج.'],
+h:'طيب، وش الخيارات الموجودة اليوم عند هالمورّد؟ نرجع لك يا محمد.'},
+{n:7,w:'m',t:45,title:'البدائل والمنافسة',p:[
+'لو أنا مورّد، وقدرت آخذ تأكيد من المشتري على كل فاتورة، ممكن ألقى تمويل فواتير أرخص من تينور. طيب، متى أختار تينور؟',
+'إذا عميلي الكبير يبي يتعامل مع بوابة وحدة، وأنا ودي أقارن عروض أكثر من مموّل. في بعض البرامج اللي درسناها، خياراتي مرتبطة بالبنك أو بشركاء البرنامج. فكرتنا إن المشتري يعتمد الفاتورة مرّة، وأي مموّل مرخّص ينضم لشبكتنا يقدر يقدّم عرض.',
+'بنبدأ بمشتري واحد ومموّلين اثنين، وكل ما زادت الاتفاقيات، زادت الخيارات للمورّد.'],
+h:'وقبل الأرقام، خلّونا نعرّفكم على الفريق. كل واحد بيعرّف بنفسه، تفضّل يا عبدالله.'},
+{n:8,w:'x',t:45,title:'الفريق · كل واحد يعرّف بنفسه',parts:[
+{w:'a',t:11,p:'أنا عبدالله، عندي عشر سنوات في المبيعات وسلاسل الإمداد في التصنيع والأدوية والأغذية، وأدرت طلبات تجاوزت ١٠٠ مليون ريال مع مشترين كبار. يعني عشت مشكلة انتظار الدفعات من جهة المورّد.'},
+{w:'s',t:11,p:'أنا منصور، عندي ١٢ سنة في تمويل المنشآت بين البنوك والتقنية المالية ومنشآت، واليوم أقود منتجات التمويل لمصرفية الشركات في مصرف الراجحي. أعرف وش يحتاج المموّل عشان يتّخذ قراره.'},
+{w:'m',t:10,p:'أنا محمد، عندي أكثر من ١٥ سنة في إدارة المشاريع والابتكار والشراكات التنموية، وعضو مجلس إدارة جمعية التقنية المالية والابتكار. بمسك التنفيذ والمخاطر وملف الترخيص.'},
+{w:'k',t:13,p:'وأنا خالد، عندي أكثر من خمس سنوات في التقنية المالية مع هلا وموبايلي باي ونيوتك وعلم، في تطوير المنتجات والمصرفية المفتوحة والمدفوعات. دوري أخلي اعتماد الفاتورة سهل على المشتري. طيب، لو نفّذنا هالخطة، متى نبدأ نغطّي مصاريفنا؟'}]},
+{n:9,w:'k',t:75,title:'التوقعات المالية',p:[
+'شوفوا الأعمدة في الرسم، هذي إيراداتنا المتوقعة. والخط المتقطّع يوضّح الربح قبل الفوائد والضرائب والإهلاك والإطفاء. لاحظوا وين يطلع فوق الصفر، في السنة الثالثة.',
+'وش اللي يحرّك هالأرقام؟ عدد المشترين اللي يبدون يشتغلون معنا فعليًا. نبدأ باثنين، ونوصل لثمانية بنهاية السنة الثالثة. وبما إنهم ينضمّون بالتدريج، حاطّين في توقعات السنة الثالثة تمويل بـ٧٦٢ مليون ريال، أقل من سقف المليار اللي ذكره محمد.',
+'على رسوم ١٫٦٪، نتوقّع إيرادات بـ١٢٫٢ مليون في السنة الثالثة. وبالسنة الخامسة، مع ١٦ مشتري، نتوقّع إيرادات بـ٢٨٫٤ مليون، والربح الموضّح بالخط يوصل إلى ٨٫٥ مليون.',
+'طيب، لو اضطرّينا نزّل الرسوم إلى ١٫٢٪؟ نقدر نحقّق ربح بـ٢٫٢ مليون في السنة الخامسة. لكن لو ما شاركنا المموّل برسومه وبقينا على ٠٫٨٪، بنكون خسرانين. عشان كذا لازم نختبر السعر بدري.'],
+h:'منصور، كم نحتاج استثمار، وش بياخذ المستثمر مقابله؟'},
+{n:10,w:'s',t:90,title:'التقييم والعرض الاستثماري',p:[
+'يعطيك العافية يا خالد. إجمالي اللي نطلبه سبعة ملايين ريال، مقسّمة على دفعتين. اللي نطلبه اليوم خمسة ملايين، والمليونين الباقية مرتبطة بنتائج لازم نحقّقها أول.',
+'خلّوني أوضّح الصفقة الأولى. قيّمنا تينور قبل الاستثمار بـ١٣ مليون ريال. نضيف عليها الخمسة ملايين، يصير التقييم بعد الاستثمار ١٨ مليون. يعني المستثمر يملك ٢٧٫٨٪ من الشركة على شكل أسهم ممتازة.',
+'طيب، كيف وصلنا للتقييم؟ بدأنا من السنة الخامسة ورجعنا لليوم. أخذنا الإيرادات اللي ذكرها خالد، وضربناها في ستة، وهذا المضاعف اللي افترضناه للتخارج. طلع معنا تقريبًا ١٧١ مليون ريال.',
+'حسبنا كم تساوي هالقيمة اليوم لو المستثمر يستهدف عائد سنوي ٥٠٪ لمدة خمس سنوات. طلعت ٢٢ مليون ونص. وبما إننا نتوقّع جولة استثمارية ثانية تخفّض حصّة المستثمر بنسبة ٢٠٪ من حصّته، أخذنا ٨٠٪ من القيمة، ووصلنا للـ١٨ مليون.',
+'طيب، ليه قسّمنا الاستثمار؟ عشان المستثمر يشوف توقيع المشتري وقبول السعر قبل ما يدفع المليونين. وإذا حقّقنا الشروط ودخلت الدفعة الثانية بالتقييم الأعلى المقترح، توصل حصّته الإجمالية إلى ٣٢٫٨٪.']},
+{n:11,w:'s',t:75,title:'وين بنصرف الاستثمار؟',p:[
+'أول سؤال بنجاوب عليه بالخمس ملايين، هل المشتري مستعد يوقّع؟ بنسجّل الشركة، ونطلب متطلبات المشترين كتابة، ونقدّم على البيئة التجريبية للبنك المركزي. وأكبر بند عندنا هو الفريق، وخصّصنا له ٤٨٪ من الدفعة الأولى.',
+'هدفنا خلال ثلاثة أشهر نطلع بخطاب تجربة موقّع، وموافقتين إضافيتين، وعرضين مبدئيين من جهات تمويل، ونحسم الرسوم. وقبل ما نبدأ نبني المنتج، لازم نحصل على توقيع المشتري.',
+'ولو ما وقّع أحد بعد ما نختبر مع خمس جهات أو تمرّ ثمانية أسابيع، أيّهم يجي أول، نوقف هالمسار. وقتها نعرض خدمة التحقّق على البنوك ومنصات التمويل داخل برامجهم الحالية، وما نسحب الدفعة الثانية.',
+'وإذا نجح الاختبار واكتملت المتطلبات، نستهدف تجربة لمدة تسعين يوم مع ثلاثة إلى خمسة مورّدين. وعند تحقيق شروط الدفعة الثانية، نخصّص المليونين لرأس مال الترخيص.',
+'وعلى مدى خمس إلى سبع سنوات، خيارات التخارج عندنا بيع لشريك استراتيجي أو طرح عام. وأقرب مثال لفكرتنا استحواذ «إس إيه بي» على حصة أغلبية في «تاوليا».']},
+{n:12,w:'s',t:30,title:'الختام',p:[
+'خلّونا نرجع لمورّد اللحوم اللي بدأنا فيه. تخيّلوا لو قدر يجهّز طلبية بكرة من قيمة البضاعة اللي سلّمها اليوم.',
+'المورّد يحصل على سيولته بدري، والمشتري ياخذ وقت أطول للسداد، والمموّل يوصل لعملاء جدد.',
+'@pause:وقفة ثانيتين','@slogan:أمر الله من سعة.',
+'تفاصيل الأرقام وافتراضاتنا موجودة في ملف المشروع. شكرًا لكم، وحيّاكم الله بأي سؤال.']}
+];
+var Q=[
+{c:'A1',w:'m',q:'كيف حسبتوا السوق؟',a:'اعتمدنا على عدد المنشآت ومتوسط إيراداتها، وافترضنا نسب البيع الآجل والبيع للشركات الكبيرة. لو استخدمنا متوسط السوق بدل مبيعات المورّد اللي قابلناه، ينزل سقف السنة الثالثة من مليار تقريبًا إلى ٧٤٠ مليون ريال.'},
+{c:'A2',w:'k',q:'وش يصير لو المموّل رفض يشارككم الرسوم؟',a:'إذا اعتمدنا على رسوم المورّد بس، دخلنا ينزل إلى ٠٫٨٪، ونتوقّع خسارة ٤٫١ مليون بالسنة الخامسة. عشان كذا نحتاج عرضين مكتوبين ونختبر التكلفة مع خمسة مورّدين، ونستهدف قبول ثلاثة منهم على الأقل.'},
+{c:'A3',w:'s',q:'كيف صارت حصة المستثمر ٣٢٫٨٪؟',a:'بعد إصدار الأسهم الجديدة، حصة الدفعة الأولى تصير ٢٥٫٩٪، وتضيف الدفعة الثانية ٦٫٩٪. لو أخذنا السبعة ملايين اليوم بنفس تقييم الـ١٣ مليون، كان المستثمر بيملك ٣٥٪.'},
+{c:'A4',w:'a',q:'وش وضع الترخيص وحوالة الحق؟',a:'دورنا المقترح نربط المورّد بالمموّل ونسجّل قبول المشتري. ندرس مسار ترخيص التجميع، ولسّه نحتاج نحسم مع المختصين نوع الترخيص، وحجية الإشعار الإلكتروني، وأولوية الحق لو صار أكثر من تنازل.'},
+{c:'A5',w:'k',q:'كم يكلفكم جذب مورّد؟',a:'بتقديرنا، حوالي ١٨ ألف ريال إذا حسبنا التسويق وجزء من الرواتب. وعلى رسوم ١٫٦٪، نتوقّع من المورّد النشط ٤٨ ألف إيراد سنوي. خلال ثلاث سنوات وبعد التكلفة المباشرة، قيمته تقارب سبعة أضعاف تكلفة استقطابه.'},
+{c:'A6',w:'s',q:'مين ممكن يستحوذ عليكم؟',a:'شركة أنظمة تخدم المشترين، أو جهة مالية تبي توصل لمورّدين أكثر. صفقة تاوليا تعطينا مثال على نوع المستحوذ. أما مضاعف الست مرات فهو افتراض في نموذجنا، وما عندنا عرض شراء.'},
+{c:'A7',w:'m',q:'ليش أدفع أكثر من تمويل الفواتير؟',a:'إذا عميلك يعطيك تأكيد بسهولة وعندك خيار أرخص، ممكن يناسبك أكثر. الفرق عندنا إنك ما تحتاج تطلب ختم لكل فاتورة بنفسك. والخمسة أيام عمل هي المهلة المقترحة لاعتماد المشتري، ووقت الصرف يعتمد على المموّل.'},
+{c:'A8',w:'a',q:'وش أكبر مخاطرة؟',a:'إن المشتري يعجبه الحل وما يوقّع. إذا وقّع واحد بدون موافقتين إضافيتين، نكتفي بمحاكاة العملية. وإذا ما وقّع أحد عند حدّ الاختبار، نغيّر المسار لخدمة تحقّق داخل برامج قائمة.'}
+];
+function own(s){return s.parts?s.parts.map(function(x){return{w:x.w,t:x.t};}):(s.t?[{w:s.w,t:s.t}]:[]);}
+function has(s,w){return !!w&&own(s).some(function(o){return o.w===w;});}
+function myT(s,w){var r=0;own(s).forEach(function(o){if(o.w===w)r+=o.t;});return r;}
+function lead(s){return s.parts?s.parts[0].w:s.w;}
+function spkT(w){var r=0;S.forEach(function(s){r+=myT(s,w);});return r;}
+var TOTAL=S.reduce(function(a,s){return a+s.t;},0); // 720
+var LIMIT=900;
+
+// ---------- state ----------
+var KEY='tenor_script_v1';
+var st={i:0,me:null,fs:19,theme:'dark',run:null,last:null};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv)for(var k in sv)st[k]=sv[k];}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+
+var $=function(id){return document.getElementById(id);};
+var AR='٠١٢٣٤٥٦٧٨٩';
+function ar(x){return String(x).replace(/\d/g,function(d){return AR[d];});}
+function mmss(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r;}
+function col(w){return 'var('+P[w].c+')';}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on');},1800);}
+
+// ---------- theme ----------
+function applyTheme(){document.documentElement.setAttribute('data-theme',st.theme);document.querySelector('meta[name=theme-color]').content=st.theme==='light'?'#FBF8FD':'#0B0710';}
+$('theme').onclick=function(){st.theme=st.theme==='light'?'dark':'light';applyTheme();save();};
+function applyFs(){document.documentElement.style.setProperty('--fs',st.fs+'px');}
+
+// ---------- run / timer ----------
+// st.run = {start:ms, acc:[sec per slide], seg:ms when current slide started, paused:bool}
+var tick=null;
+function elapsedTotal(){if(!st.run)return 0;var a=st.run.acc.reduce(function(x,y){return x+y;},0);if(!st.run.paused)a+=(Date.now()-st.run.seg)/1000;return a;}
+function slideElapsed(){if(!st.run)return 0;var a=st.run.acc[st.i]||0;if(!st.run.paused)a+=(Date.now()-st.run.seg)/1000;return a;}
+function commit(){if(st.run&&!st.run.paused){st.run.acc[st.i]=(st.run.acc[st.i]||0)+(Date.now()-st.run.seg)/1000;st.run.seg=Date.now();}}
+var buzzed={};
+function upd(){
+  var c=$('clock');
+  if(!st.run){c.textContent=mmss(TOTAL);c.className='clock';$('pace').style.width='0';return;}
+  var tot=elapsedTotal();c.textContent=mmss(tot);
+  c.className='clock'+(tot>LIMIT?' over':tot>TOTAL?' warn':'');
+  var s=S[st.i];if(!s.t){$('pace').style.width='0';return;}
+  var e=slideElapsed(),r=e/s.t,p=$('pace');
+  p.style.width=Math.min(100,r*100)+'%';
+  p.style.background=r>1.15?'var(--bad)':r>.9?'var(--warn)':'var(--ok)';
+  if(r>1&&has(s,st.me)&&!buzzed[st.i]){buzzed[st.i]=1;try{navigator.vibrate&&navigator.vibrate([120,80,120]);}catch(e){}toast('خلص وقت الشريحة · سلّم');}
+}
+function startRun(){st.run={acc:[],seg:Date.now(),paused:false};buzzed={};st.i=Math.max(st.i,1);if(st.i>12)st.i=1;save();wake(true);render();toast('البروفة بدأت · '+ar(mmss(TOTAL)));}
+function togglePause(){if(!st.run)return;if(st.run.paused){st.run.paused=false;st.run.seg=Date.now();wake(true);}else{commit();st.run.paused=true;wake(false);}save();render();}
+function finishRun(){commit();st.last={acc:st.run.acc.slice(),at:Date.now()};st.run=null;wake(false);save();render();openSheet('sum');}
+setInterval(function(){upd();if(st.run&&!st.run.paused)save();},500);
+
+// wake lock keeps the phone screen on while presenting
+var wl=null;
+function wake(on){try{if(on&&'wakeLock'in navigator){navigator.wakeLock.request('screen').then(function(l){wl=l;}).catch(function(){});}else if(!on&&wl){wl.release();wl=null;}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&st.run&&!st.run.paused)wake(true);});
+
+// ---------- navigation ----------
+function go(n){
+  n=Math.max(0,Math.min(S.length-1,n));if(n===st.i)return;
+  commit();st.i=n;stopScroll();save();render();$('main').scrollTop=0;
+}
+$('prev').onclick=function(){go(st.i-1);};
+$('next').onclick=function(){if(st.run&&st.i===S.length-1){finishRun();return;}go(st.i+1);};
+$('go').onclick=function(){if(!st.run)startRun();else togglePause();};
+$('go').addEventListener('contextmenu',function(e){e.preventDefault();});
+document.addEventListener('keydown',function(e){
+  if($('sheet').classList.contains('on')){if(e.key==='Escape')closeSheet();return;}
+  if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();$('next').click();}
+  else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();go(st.i-1);}
+});
+// swipe (RTL: swipe left = next)
+var sx=null,sy=null;
+$('main').addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;stopScroll();},{passive:true});
+$('main').addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)$(dx<0?'next':'prev').click();sx=null;});
+
+// ---------- auto-scroll paced to the slide's target time ----------
+var raf=null,last=0,acc=0;
+function stopScroll(){if(raf){cancelAnimationFrame(raf);raf=null;}$('scroll').classList.remove('on');}
+$('scroll').onclick=function(){
+  if(raf){stopScroll();return;}
+  var m=$('main'),dist=m.scrollHeight-m.clientHeight-m.scrollTop,t=S[st.i].t||30;
+  if(dist<4){toast('النص كله ظاهر');return;}
+  var v=dist/(t*0.85);acc=0;last=performance.now();$('scroll').classList.add('on');
+  (function f(now){var dt=(now-last)/1000;last=now;acc+=v*dt;if(acc>=1){m.scrollTop+=Math.floor(acc);acc-=Math.floor(acc);}
+    if(m.scrollTop+m.clientHeight>=m.scrollHeight-2){stopScroll();return;}raf=requestAnimationFrame(f);})(last);
+};
+
+// ---------- render ----------
+function nextTurn(){ // slides until my next turn
+  if(!st.me)return null;
+  for(var j=st.i;j<S.length;j++)if(has(S[j],st.me))return j;
+  return -1;
+}
+function render(){
+  var s=S[st.i],me=st.me;
+  // who
+  $('whoName').textContent=me?P[me].n:'مين أنت؟';$('whoDot').style.background=me?col(me):'var(--line)';
+  // strip
+  var h='';S.forEach(function(x,j){if(!x.t)return;var mine=has(x,me),cls=(j===st.i?'cur':j<st.i?'done':'')+(mine?' mine':'');
+    h+='<span class="'+cls+'" style="flex:'+x.t+';'+(mine&&j>st.i?'background:'+col(me)+';opacity:.45':'')+'" data-j="'+j+'" title="'+x.title+'"></span>';});
+  $('strip').innerHTML=h;
+  [].forEach.call($('strip').children,function(e){e.onclick=function(){go(+e.dataset.j);};});
+  // turn banner
+  var tb=$('turn'),nt=nextTurn();
+  if(!me){tb.className='turn';tb.innerHTML='اختر اسمك من الأعلى عشان نوضّح لك دورك';}
+  else if(has(s,me)){tb.className='turn now';tb.innerHTML=s.parts?'دورك في هالشريحة · <b>'+ar(myT(s,me))+' ثانية</b> تعرّف فيها بنفسك':'دورك الحين · <b>'+ar(mmss(s.t))+'</b> لهذي الشريحة';}
+  else if(st.i===0&&me==='s'){tb.className='turn now';tb.innerHTML='قبل البداية · المهمة عليك';}
+  else if(nt>0){var gap=0;for(var j=st.i;j<nt;j++)gap+=S[j].t;tb.className='turn';tb.innerHTML='دورك في الشريحة <b>'+ar(nt)+'</b> · بعد تقريبًا <b>'+ar(mmss(gap))+'</b>';}
+  else{tb.className='turn';tb.innerHTML='خلّصت أجزاءك · جهّز أسئلتك في قسم الأسئلة';}
+  // body
+  var b='<div class="sh"><span class="num">'+(s.n?ar(s.n)+' / ١٢':'الغلاف')+'</span><span class="spk" style="color:'+col(s.w)+'"><span class="dot" style="background:'+col(s.w)+'"></span>'+P[s.w].n+'</span>'+(s.t?'<span class="tgt">'+ar(s.t)+' ثانية</span>':'')+'</div>';
+  b+='<h1>'+s.title+'</h1>';
+  b+='<div class="'+(me&&!has(s,me)?'other':'')+'">';
+  (s.parts||[]).forEach(function(x){var mineP=me&&x.w===me;b+='<div class="part'+(me&&!mineP?' other':'')+(mineP?' me':'')+'" style="--pc:'+col(x.w)+'"><div class="pt"><span class="dot" style="background:'+col(x.w)+'"></span>'+P[x.w].n+' · '+ar(x.t)+' ث'+(mineP?' · <b>أنت</b>':'')+'</div><p class="p">'+x.p+'</p></div>';});
+  if(s.cue)b+='<div class="cue">'+s.cue+'</div>';
+  (s.p||[]).forEach(function(t){
+    if(t.indexOf('@pause:')===0)b+='<div class="pause">⏸ '+t.slice(7)+'</div>';
+    else if(t.indexOf('@slogan:')===0)b+='<p class="slogan">'+t.slice(8)+'</p>';
+    else b+='<p class="p">'+t+'</p>';});
+  b+='</div>';
+  var nx=S[st.i+1];
+  if(s.h&&nx)b+='<div class="hand" style="--hc:'+col(lead(nx))+'"><small>جملة التسليم ← '+P[lead(nx)].n+'</small><p class="p">'+s.h+'</p></div>';
+  if(nx){var nl=nx.parts?'الفريق كامل، يبدأ '+P[lead(nx)].n:P[nx.w].n;var cont=(s.parts?s.parts[s.parts.length-1].w:s.w)===lead(nx);b+='<div class="next"><span class="dot" style="background:'+col(lead(nx))+'"></span>التالي: '+ar(nx.n)+' · '+nx.title+' · '+nl+(cont?' (يكمل نفس المتحدث)':'')+'</div>';}
+  else b+='<div class="next">آخر شريحة · بعدها الأسئلة</div>';
+  $('main').innerHTML=b;
+  // go button
+  var g=$('go');
+  if(!st.run){g.textContent='ابدأ البروفة';g.className='go';}
+  else if(st.run.paused){g.textContent='كمّل';g.className='go';}
+  else{g.textContent='إيقاف مؤقت';g.className='go run';}
+  $('next').setAttribute('aria-label',st.run&&st.i===S.length-1?'إنهاء':'التالي');
+  upd();
+}
+
+// ---------- sheet: index / Q&A / settings / summary ----------
+var tab='idx';
+function openSheet(t){tab=t||tab;drawSheet();$('sheet').classList.add('on');$('veil').classList.add('on');}
+function closeSheet(){$('sheet').classList.remove('on');$('veil').classList.remove('on');}
+$('veil').onclick=closeSheet;$('menu').onclick=function(){openSheet('idx');};
+$('whoBtn').onclick=function(){openSheet('who');};
+function drawSheet(){
+  var b='';
+  if(tab!=='who'&&tab!=='sum')b+='<div class="tabs"><button data-t="idx" class="'+(tab==='idx'?'on':'')+'">الشرائح</button><button data-t="qa" class="'+(tab==='qa'?'on':'')+'">الأسئلة المتوقعة</button><button data-t="set" class="'+(tab==='set'?'on':'')+'">الإعدادات</button></div>';
+  if(tab==='who'){
+    b+='<h3>مين أنت؟</h3><p class="muted">نبرز أجزاءك، ونقول لك متى يجي دورك، ويهتز الجوال إذا تجاوزت وقتك.</p><div class="chips">';
+    'akms'.split('').forEach(function(w){var tt=spkT(w),n=0;S.forEach(function(s){if(has(s,w))n++;});
+      b+='<button class="chip'+(st.me===w?' on':'')+'" data-w="'+w+'"><span class="dot" style="background:'+col(w)+'"></span>'+P[w].n+' <small>'+ar(n)+' شرائح · '+ar(mmss(tt))+'</small></button>';});
+    b+='<button class="chip'+(!st.me?' on':'')+'" data-w=""><span class="dot" style="background:var(--line)"></span>الكل</button></div>';
+  }
+  if(tab==='idx'){
+    S.forEach(function(s,j){b+='<div class="row'+(j===st.i?' cur':'')+'" data-j="'+j+'"><span class="dot" style="background:'+col(s.w)+'"></span><span class="t">'+(s.n?ar(s.n)+' · ':'')+s.title+'</span><span class="m">'+(s.t?ar(mmss(s.t)):'—')+'</span></div>';});
+    b+='<p class="muted" style="margin-top:12px">الإجمالي '+ar(mmss(TOTAL))+' من ١٥:٠٠ · '+'akms'.split('').map(function(w){return P[w].n+' '+ar(mmss(spkT(w)));}).join(' · ')+'</p>';
+    if(st.last)b+='<button class="chip" id="showSum" style="margin-top:6px">نتيجة آخر بروفة</button>';
+  }
+  if(tab==='qa'){
+    b+='<input class="search" id="qs" type="search" placeholder="ابحث في الأسئلة…">';
+    if(st.me)b+='<p class="muted" style="margin:-4px 0 10px">أسئلتك أول، بلون اسمك.</p>';
+    var list=Q.slice().sort(function(x,y){return (y.w===st.me)-(x.w===st.me);});
+    list.forEach(function(q){b+='<details class="qa" data-s="'+q.q+' '+q.a+'"'+(q.w===st.me?' style="border-color:'+col(q.w)+'"':'')+'><summary><span class="code">'+q.c+'</span><span style="flex:1">'+q.q+'</span><span class="dot" style="background:'+col(q.w)+';margin-top:8px"></span></summary><div class="ans"><div class="muted" style="margin-bottom:6px">يجاوب: '+P[q.w].n+'</div>'+q.a+'</div></details>';});
+  }
+  if(tab==='set'){
+    b+='<div class="set"><span>حجم الخط</span><span class="seg"><button data-fs="-2">أ−</button><button data-fs="2">أ+</button></span></div>';
+    b+='<div class="set"><span>الإضاءة</span><span class="seg"><button data-th="dark" class="'+(st.theme!=='light'?'on':'')+'">داكن</button><button data-th="light" class="'+(st.theme==='light'?'on':'')+'">فاتح</button></span></div>';
+    b+='<div class="set"><span>البروفة الحالية</span><span class="seg"><button id="endRun">'+(st.run?'إنهاء':'—')+'</button><button id="resetRun">تصفير</button></span></div>';
+    b+='<p class="muted">طريقة الاستخدام: اسحب يمين ويسار أو استخدم الأسهم للتنقل. زر السهم للأسفل يمرّر النص تلقائيًا على وقت الشريحة. الشاشة تبقى مضاءة أثناء البروفة. اضغط على شعار تينور لتبديل الإضاءة. التقدّم محفوظ على جوالك.</p>';
+  }
+  if(tab==='sum'){
+    var r=st.last;b+='<h3>نتيجة البروفة</h3>';
+    if(!r)b+='<p class="muted">ما فيه بروفة محفوظة.</p>';
+    else{var tot=0,per={a:0,k:0,m:0,s:0};
+      b+='<table class="sum"><tr><th>الشريحة</th><th class="n">الهدف</th><th class="n">الفعلي</th></tr>';
+      S.forEach(function(s,j){if(!s.t)return;var a=r.acc[j]||0;tot+=a;own(s).forEach(function(o){per[o.w]+=a*o.t/s.t;});
+        b+='<tr><td><span class="dot" style="background:'+col(s.w)+';display:inline-block;margin-inline-end:6px"></span>'+ar(s.n)+' · '+s.title+'</td><td class="n">'+mmss(s.t)+'</td><td class="n '+(a>s.t*1.1?'over':'ok')+'">'+mmss(a)+'</td></tr>';});
+      b+='</table><div class="chips" style="margin-top:12px">';
+      'akms'.split('').forEach(function(w){var tt=spkT(w);var d=per[w]-tt;
+        b+='<span class="chip"><span class="dot" style="background:'+col(w)+'"></span>'+P[w].n+' <small style="direction:ltr">'+mmss(per[w])+' ('+(d>=0?'+':'−')+mmss(Math.abs(d))+')</small></span>';});
+      b+='</div><p class="muted" style="margin-top:12px">الإجمالي <b style="direction:ltr;display:inline-block">'+mmss(tot)+'</b> · '+(tot<=TOTAL?'ضمن الخطة':tot<=LIMIT?'فوق الخطة لكن تحت حد ١٥ دقيقة':'تجاوزتوا حد ١٥ دقيقة')+'</p>';}
+  }
+  $('sheetBody').innerHTML=b;
+  var sb=$('sheetBody');
+  [].forEach.call(sb.querySelectorAll('.tabs button'),function(e){e.onclick=function(){tab=e.dataset.t;drawSheet();};});
+  [].forEach.call(sb.querySelectorAll('[data-w]'),function(e){e.onclick=function(){st.me=e.dataset.w||null;save();render();closeSheet();if(st.me)toast('أهلًا '+P[st.me].n);};});
+  [].forEach.call(sb.querySelectorAll('.row'),function(e){e.onclick=function(){go(+e.dataset.j);closeSheet();};});
+  [].forEach.call(sb.querySelectorAll('[data-fs]'),function(e){e.onclick=function(){st.fs=Math.max(15,Math.min(30,st.fs+(+e.dataset.fs)));applyFs();save();};});
+  [].forEach.call(sb.querySelectorAll('[data-th]'),function(e){e.onclick=function(){st.theme=e.dataset.th;applyTheme();save();drawSheet();};});
+  var q=$('qs');if(q)q.oninput=function(){var v=q.value.trim();[].forEach.call(sb.querySelectorAll('.qa'),function(d){d.style.display=!v||d.dataset.s.indexOf(v)>-1?'':'none';});};
+  if($('showSum'))$('showSum').onclick=function(){tab='sum';drawSheet();};
+  if($('endRun'))$('endRun').onclick=function(){if(st.run)finishRun();};
+  if($('resetRun'))$('resetRun').onclick=function(){st.run=null;wake(false);save();render();closeSheet();toast('تم التصفير');};
+}
+// swipe sheet down to close
+var sy0=null;$('sheet').addEventListener('touchstart',function(e){sy0=$('sheet').scrollTop<=0?e.touches[0].clientY:null;},{passive:true});
+$('sheet').addEventListener('touchend',function(e){if(sy0!==null&&e.changedTouches[0].clientY-sy0>80)closeSheet();sy0=null;});
+
+// ---------- init ----------
+applyTheme();applyFs();
+if(st.run&&!st.run.paused){st.run.seg=Date.now();} // don't count time while the page was closed
+render();
+if(!st.me)setTimeout(function(){openSheet('who');},400);
+})();
+</script>
+</body>
+</html>
