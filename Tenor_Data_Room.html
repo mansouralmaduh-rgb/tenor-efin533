@@ -163,6 +163,19 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:30px 20px 50px;
   section.sec:first-of-type{break-before:auto}
   .slogan{opacity:1;transform:none}
 }
+
+/* smart light-switch hint */
+.lhint{position:absolute;left:50%;bottom:calc(100% + clamp(12px,2.8vw,30px));transform:translate(-50%,-6px);display:flex;align-items:center;gap:8px;white-space:nowrap;padding:8px 14px 8px 12px;border-radius:99px;background:rgba(21,14,31,.88);border:1px solid rgba(182,0,168,.55);box-shadow:0 8px 28px rgba(0,0,0,.45),0 0 18px rgba(182,0,168,.25);font:600 13px/1 Inter,Alexandria,sans-serif;letter-spacing:.01em;color:#fff;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s;z-index:5;text-shadow:none}
+.lhint::before{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;margin-left:-5px;transform:rotate(45deg);background:rgba(21,14,31,.95);border-right:1px solid rgba(182,0,168,.55);border-bottom:1px solid rgba(182,0,168,.55)}
+.lhint b{font:600 12px Alexandria,Inter,sans-serif;color:#D8CFE3}
+.lhint kbd{font:600 11px Inter,sans-serif;padding:2px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.3);color:#D8CFE3}
+.lhint .spk{width:8px;height:8px;border-radius:50%;background:linear-gradient(90deg,#B600A8,#BE4C00);box-shadow:0 0 10px #B600A8}
+.hinting .lhint{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+@keyframes lping{0%{box-shadow:0 0 0 0 rgba(182,0,168,.75),0 0 0 0 rgba(190,76,0,.5)}70%{box-shadow:0 0 0 .45em rgba(182,0,168,0),0 0 0 .8em rgba(190,76,0,0)}100%{box-shadow:0 0 0 0 rgba(182,0,168,0),0 0 0 0 rgba(190,76,0,0)}}
+.hinting .o i{animation:lping 1.8s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.hinting .o i{animation:none}}
+@media print{.lhint{display:none!important}.hinting .o i{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -176,11 +189,11 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:30px 20px 50px;
 </header>
 
 <div class="hero">
-  <div class="wm" aria-label="TENOR">TEN<span class="o" data-switch><i></i></span>R</div>
+  <div class="wm" aria-label="TENOR">TEN<span class="o" data-switch role="button" tabindex="0" aria-label="Light" title="Light"><i></i><span class="lhint" aria-hidden="true"><span class="spk"></span>Switch on TENOR <b>· شغّل تينور</b></span></span>R</div>
   <h1>Investor Data Room</h1>
   <p>Due-diligence materials supporting the TENOR investment pitch — corporate, financial, commercial, legal &amp; IP, and fundraising.</p>
   <div class="slogan ar">أمر الله من سعة</div>
-  <div class="hint">Tap the dot in the O</div>
+  
   <div class="meta">
     <span>EFIN 533 · Venture Capital</span><span>Instructor: Dr. Omar Alkharashi</span><span>Pre-Seed Round</span><span>Riyadh, Saudi Arabia</span><span>Final · Dec 2026 · aligned with FIN 557 Stage Gate 2</span>
   </div>
@@ -855,6 +868,23 @@ footer{text-align:center;color:var(--dim);font-size:12px;padding:30px 20px 50px;
     document.querySelectorAll('.sub[id],section[id]').forEach(function(el){io2.observe(el);});
   } else rv.forEach(function(el){el.classList.add('in');});
   window.addEventListener('beforeprint',function(){rv.forEach(function(el){el.classList.add('in');});});
+})();
+</script>
+
+<script>
+/* smart hint: after a pause, if the light is still off, invite the viewer to switch TENOR on; never again once they have */
+(function(){
+  var KEY='tenor_light_seen';function seen(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
+  function mark(){try{localStorage.setItem(KEY,'1');}catch(e){}}
+  var host=document.querySelector('.hero'),litEl=document.body;if(!host||!litEl)return;
+  var t=null,hide=null;
+  function isLit(){return litEl.classList.contains('lit');}
+  function off(){if(host.classList.contains('hinting'))host.classList.remove('hinting');}
+  function stop(){off();clearTimeout(t);clearTimeout(hide);}
+  function arm(delay){clearTimeout(t);if(isLit()||seen())return;t=setTimeout(function(){if(!isLit()&&window.scrollY<window.innerHeight*0.6){host.classList.add('hinting');clearTimeout(hide);hide=setTimeout(function(){off();arm(9000);},7000);}else arm(2500);},delay);}
+  var wasLit=isLit();new MutationObserver(function(){var l=isLit();if(l&&!wasLit){mark();stop();}wasLit=l;}).observe(litEl,{attributes:true,attributeFilter:['class']});
+  window.addEventListener("scroll",function(){if(window.scrollY>window.innerHeight*0.6)off();},{passive:true});
+  arm(2500);
 })();
 </script>
 </body>

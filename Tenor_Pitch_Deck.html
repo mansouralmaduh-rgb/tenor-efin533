@@ -236,6 +236,18 @@ body.shownotes #notes{display:block}
   .slide{position:relative;display:flex!important;height:720px;break-after:page;border-radius:0;animation:none}
   #bar,#notes,#prog{display:none!important}
 }
+
+/* smart light-switch hint */
+.lhint{position:absolute;left:50%;bottom:calc(100% + 34px);transform:translate(-50%,-6px);display:flex;align-items:center;gap:8px;white-space:nowrap;padding:8px 14px 8px 12px;border-radius:99px;background:rgba(21,14,31,.88);border:1px solid rgba(182,0,168,.55);box-shadow:0 8px 28px rgba(0,0,0,.45),0 0 18px rgba(182,0,168,.25);font:600 13px/1 Inter,Alexandria,sans-serif;letter-spacing:.01em;color:#fff;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s;z-index:5;text-shadow:none}
+.lhint::before{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;margin-left:-5px;transform:rotate(45deg);background:rgba(21,14,31,.95);border-right:1px solid rgba(182,0,168,.55);border-bottom:1px solid rgba(182,0,168,.55)}
+.lhint b{font:600 12px Alexandria,Inter,sans-serif;color:#D8CFE3}
+.lhint kbd{font:600 11px Inter,sans-serif;padding:2px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.3);color:#D8CFE3}
+.lhint .spk{width:8px;height:8px;border-radius:50%;background:linear-gradient(90deg,#B600A8,#BE4C00);box-shadow:0 0 10px #B600A8}
+.hinting .lhint{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+@keyframes lping{0%{box-shadow:0 0 0 0 rgba(182,0,168,.75),0 0 0 0 rgba(190,76,0,.5)}70%{box-shadow:0 0 0 .45em rgba(182,0,168,0),0 0 0 .8em rgba(190,76,0,0)}100%{box-shadow:0 0 0 0 rgba(182,0,168,0),0 0 0 0 rgba(190,76,0,0)}}
+.hinting .o i{animation:lping 1.8s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.hinting .o i{animation:none}}
+@media print{.lhint{display:none!important}.hinting .o i{animation:none!important}}
 </style>
 </head>
 <body>
@@ -249,7 +261,7 @@ body.shownotes #notes{display:block}
   <div class="photo"></div>
   <div class="shade"></div>
   <div class="inner">
-    <span class="wm big" aria-label="TENOR">TEN<span class="o" data-switch role="button" tabindex="0" aria-label="Light" title="Light"><i></i></span>R</span>
+    <span class="wm big" aria-label="TENOR">TEN<span class="o" data-switch role="button" tabindex="0" aria-label="Light" title="Light"><i></i><span class="lhint" aria-hidden="true"><span class="spk"></span>Switch on TENOR<kbd>L</kbd></span></span>R</span>
     <p class="tag reveal">Turning confirmed invoices into working capital</p>
     <div class="spacer"></div>
     <div class="reveal">
@@ -814,6 +826,23 @@ body.shownotes #notes{display:block}
   document.addEventListener('keydown',function(e){if((e.key==='l'||e.key==='L')&&S[i].classList.contains('cover'))S[i].classList.toggle('lit');});
   window.addEventListener('resize',fit);
   setNotes(!!st.notes);setClean(!!st.clean);fit();go(st.i||0);
+})();
+</script>
+
+<script>
+/* smart hint: after a pause, if the light is still off, invite the viewer to switch TENOR on; never again once they have */
+(function(){
+  var KEY='tenor_light_seen';function seen(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
+  function mark(){try{localStorage.setItem(KEY,'1');}catch(e){}}
+  var host=document.querySelector('.slide.cover'),litEl=document.querySelector('.slide.cover');if(!host||!litEl)return;
+  var t=null,hide=null;
+  function isLit(){return litEl.classList.contains('lit');}
+  function off(){if(host.classList.contains('hinting'))host.classList.remove('hinting');}
+  function stop(){off();clearTimeout(t);clearTimeout(hide);}
+  function arm(delay){clearTimeout(t);if(isLit()||seen())return;t=setTimeout(function(){if(!isLit()&&host.classList.contains('on')){host.classList.add('hinting');clearTimeout(hide);hide=setTimeout(function(){off();arm(9000);},7000);}else arm(2500);},delay);}
+  var wasLit=isLit();new MutationObserver(function(){var l=isLit();if(l&&!wasLit){mark();stop();}wasLit=l;}).observe(litEl,{attributes:true,attributeFilter:['class']});
+  var wasOn=host.classList.contains('on');new MutationObserver(function(){var on=host.classList.contains('on');if(on!==wasOn){wasOn=on;if(!on)stop();else arm(2500);}}).observe(host,{attributes:true,attributeFilter:['class']});
+  arm(2500);
 })();
 </script>
 </body>
