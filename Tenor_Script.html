@@ -76,7 +76,7 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 .pts li{position:relative;font-size:var(--fs);line-height:1.7;margin:0 0 6px;color:var(--txt)}
 .pts li::before{content:"";position:absolute;right:-16px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--grad)}
 .other .pts li,.other .ph{color:var(--mute)}
-.en{direction:ltr;text-align:left;font-family:Kanit,Inter,sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 2px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.en{direction:ltr;text-align:left;font-family:Kanit,Inter,sans-serif;font-size:19px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.25;margin:2px 0 12px;padding:10px 14px;border-radius:12px;background:var(--grad);color:#fff}
 .nb{white-space:nowrap;font-weight:700;color:var(--txt)}
 .ni{display:inline-grid;place-items:center;width:20px;height:20px;margin-inline-start:4px;border-radius:50%;border:1px solid #3DDC97;background:rgba(61,220,151,.12);color:#3DDC97;font:700 12px/1 Alexandria,sans-serif;vertical-align:2px;cursor:pointer;padding:0}
 .ni.on{background:#3DDC97;color:#0B0710}
@@ -390,8 +390,8 @@ function render(){
   else if(nt>0){var gap=0;for(var j=st.i;j<nt;j++)gap+=S[j].t;tb.className='turn';tb.innerHTML='دورك في الشريحة <b>'+ar(nt)+'</b> · بعد تقريبًا <b>'+ar(mmss(gap))+'</b>';}
   else{tb.className='turn';tb.innerHTML='خلّصت أجزاءك · جهّز أسئلتك في قسم الأسئلة';}
   // body
-  var b='<div class="sh"><span class="num">'+(s.n?ar(s.n)+' / ١٢':'الغلاف')+'</span><span class="spk" style="color:'+col(s.w)+'"><span class="dot" style="background:'+col(s.w)+'"></span>'+P[s.w].n+'</span>'+(s.t?'<span class="tgt">'+ar(s.t)+' ثانية</span>':'')+'</div>';
-  if(s.en)b+='<div class="en" dir="ltr">'+s.en+'</div>';b+='<h1>'+s.title+'</h1>';
+  var b=(s.en?'<div class="en" dir="ltr">'+s.en+'</div>':'')+'<div class="sh"><span class="num">'+(s.n?ar(s.n)+' / ١٢':'الغلاف')+'</span><span class="spk" style="color:'+col(s.w)+'"><span class="dot" style="background:'+col(s.w)+'"></span>'+P[s.w].n+'</span>'+(s.t?'<span class="tgt">'+ar(s.t)+' ثانية</span>':'')+'</div>';
+  b+='<h1>'+s.title+'</h1>';
   b+='<div class="'+(me&&!has(s,me)?'other':'')+'">';
   (s.parts||[]).forEach(function(x){var mineP=me&&x.w===me;b+='<div class="part'+(me&&!mineP?' other':'')+(mineP?' me':'')+'" style="--pc:'+col(x.w)+'"><div class="pt"><span class="dot" style="background:'+col(x.w)+'"></span>'+P[x.w].n+' · '+ar(x.t)+' ث'+(mineP?' · <b>أنت</b>':'')+'</div><p class="p">'+x.p+'</p></div>';});
   if(s.cue)b+='<div class="cue">'+s.cue+'</div>';
