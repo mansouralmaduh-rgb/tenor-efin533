@@ -390,7 +390,7 @@ body.shownotes #notes{display:block}
 /* close: three wins, then the line */
 /* calm when asked, and print shows the finished state */
 @media (prefers-reduced-motion:reduce){.slide.on *{animation:none!important}}
-@media print{.slide *{animation:none!important}.fx-flow .pop{opacity:1;transform:translate(-50%,0)}.fx-flow .pop:after{display:none}}
+@media print{.slide *{animation:none!important}.cdots>*{opacity:1!important}.fx-flow .pop{opacity:1;transform:translate(-50%,0)}.fx-flow .pop:after{display:none}}
 
 /* close: TENOR switches itself on, once for each side of the network */
 .closer .photo{transition:opacity .9s ease}
@@ -913,7 +913,7 @@ body.shownotes #notes{display:block}
   function run(el){var n=tn(el);if(!n)return;if(!el._o)el._o=n.nodeValue;var o=el._o,m=o.match(/\d[\d,]*(?:\.\d+)?/);if(!m)return;
     var raw=m[0],dec=(raw.split('.')[1]||'').length,target=parseFloat(raw.replace(/,/g,'')),pre=o.slice(0,m.index),post=o.slice(m.index+raw.length);
     var t0=null,dur=1600,delay=+(el.dataset.cuDelay||500);cancelAnimationFrame(el._r);n.nodeValue=pre+(0).toFixed(dec)+post;
-    setTimeout(function(){function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);n.nodeValue=pre+(target*e).toFixed(dec)+post;if(k<1)el._r=requestAnimationFrame(f);else n.nodeValue=o;}el._r=requestAnimationFrame(f);},delay);}
+    var sl=el.closest('.slide');setTimeout(function(){if(!sl.classList.contains('on')){n.nodeValue=o;return;}function f(t){if(!sl.classList.contains('on')){n.nodeValue=o;return;}if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);n.nodeValue=pre+(target*e).toFixed(dec)+post;if(k<1)el._r=requestAnimationFrame(f);else n.nodeValue=o;}el._r=requestAnimationFrame(f);},delay);}
   [].forEach.call(document.querySelectorAll('.slide'),function(sl){var els=sl.querySelectorAll('[data-cu]');if(!els.length)return;var was=false;
     function chk(){var on=sl.classList.contains('on');if(on&&!was)[].forEach.call(els,run);if(!on)[].forEach.call(els,function(e){if(e._o){var n=tn(e);cancelAnimationFrame(e._r);if(n)n.nodeValue=e._o;}});was=on;}
     new MutationObserver(chk).observe(sl,{attributes:true,attributeFilter:['class']});chk();});
